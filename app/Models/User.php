@@ -61,4 +61,9 @@ class User extends Authenticatable
     {
         return $this->role === 'warga';
     }
+
+     public function laporans()
+    {
+        return $this->hasMany(Laporan::class, 'pelapor_id');
+    }
 }

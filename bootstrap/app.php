@@ -17,7 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'isAdmin' => AdminMiddleware::class,
             'isWarga' => WargaMiddleware::class,
             ]);
-        //
+
+        // Railway menjalankan app di balik proxy HTTPS
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

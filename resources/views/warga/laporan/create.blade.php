@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-
 <div>
                     <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
@@ -17,7 +16,8 @@
                     </div>
                     <div class="grid items-start gap-6 lg:grid-cols-[1fr_300px]">
                         <!-- FORM STATIS: save — tambahkan form dan aksi saat praktik. -->
-                        <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                        <form method="post" action="{{route('laporan.store')}}" enctype="multipart/form-data" class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                            @csrf
                             <h2 class="mb-6 font-display text-lg font-bold">Informasi Pengaduan</h2>
 
                             <div class="space-y-6">
@@ -75,6 +75,7 @@
                                         id="tanggal"
                                         name="tanggal"
                                         required=""
+                                        value="{{ old('tanggal', $tanggal) }}"
                                         class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-50 read-only:bg-slate-50 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-blue-700"
                                     />
                                 </div>
@@ -109,7 +110,7 @@
                                     Batal
                                 </a>
                                 <button
-                                    type="button"
+                                    type="submit"
                                     class="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition bg-blue-600 text-white shadow-sm shadow-blue-200 hover:bg-blue-700"
                                 >
                                     <span>Kirim Pengaduan</span>
@@ -135,7 +136,7 @@
                                     </svg>
                                 </button>
                             </div>
-                        </div>
+                        </form>
                         <aside class="rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
                             <svg
                                 class="h-5 w-5 shrink-0 mb-4 h-7 w-7 text-blue-600"

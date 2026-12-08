@@ -15,7 +15,7 @@
                             </p>
                         </div>
                         <a
-                            href="warga-buat-pengaduan.html"
+                            href="{{route('laporan.create')}}"
                             class="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition bg-blue-600 text-white shadow-sm shadow-blue-200 hover:bg-blue-700"
                         >
                             <svg
@@ -66,7 +66,7 @@
                                     </svg>
                                 </span>
                             </div>
-                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">3</p>
+                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">{{$total}}</p>
                             <p class="mt-2 text-xs text-slate-400">Pengaduan tercatat</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
@@ -92,7 +92,7 @@
                                     </svg>
                                 </span>
                             </div>
-                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">1</p>
+                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">{{$stats['pending']}}</p>
                             <p class="mt-2 text-xs text-slate-400">Pengaduan tercatat</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
@@ -117,7 +117,7 @@
                                     </svg>
                                 </span>
                             </div>
-                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">1</p>
+                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">{{$stats['proses']}}</p>
                             <p class="mt-2 text-xs text-slate-400">Pengaduan tercatat</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
@@ -143,7 +143,7 @@
                                     </svg>
                                 </span>
                             </div>
-                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">1</p>
+                            <p class="mt-3 font-display text-3xl font-bold tracking-tight">{{$stats['selesai']}}</p>
                             <p class="mt-2 text-xs text-slate-400">Pengaduan tercatat</p>
                         </div>
                     </div>
@@ -181,7 +181,7 @@
                             </div>
                         </div>
                         <a
-                            href="warga-buat-pengaduan.html"
+                            href="{{ route('laporan.create') }}"
                             class="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-600"
                         >
                             Sampaikan sekarang
@@ -216,7 +216,7 @@
                                 </p>
                             </div>
                             <a
-                                href="warga-pengaduan.html"
+                                href="{{ route('laporan.index') }}"
                                 class="inline-flex items-center gap-2 text-xs font-bold text-blue-600"
                             >
                                 Lihat semua
@@ -250,25 +250,36 @@
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100">
+                                    @foreach ($recent as $item )
+
                                     <tr class="hover:bg-slate-50/60">
                                         <td class="max-w-xs px-6 py-5">
                                             <p class="truncate font-semibold text-slate-800">
-                                                Lampu jalan mati di RT 03
+                                                {{ $item->judul }}
                                             </p>
-                                            <p class="mt-1 text-xs text-slate-400"># 00001</p>
+                                            <p class="mt-1 text-xs text-slate-400"># {{ str_pad($item->id, 5, '0', STR_PAD_LEFT) }}</p>
                                         </td>
-                                        <td class="px-4 py-5 text-xs text-slate-500">26 Okt 2026</td>
+                                        <td class="px-4 py-5 text-xs text-slate-500">{{ $item->created_at }}</td>
                                         <td class="px-4 py-5">
+                                            @php
+                                                $statusClass = match ($item->status) {
+                                                'pending' => 'bg-amber-50 text-amber-800 ring-amber-200',
+                                        'proses' => 'bg-blue-50 text-blue-700 ring-blue-200',
+                                        'selesai' => 'bg-green-50 text-green-700 ring-green-200',
+                                        // default kl bkn ketiganya, nampilin abu abu
+                                        default => 'bg-slate-50 text-slate-700 ring-slate-200',
+                                    }
+                                            @endphp
                                             <span
-                                                class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200"
+                                                class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold {{ $statusClass }} ring-1 ring-inset ring-amber-200"
                                             >
                                                 <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
-                                                Menunggu
+                                                {{ $item->status }}
                                             </span>
                                         </td>
                                         <td class="px-6 py-5 text-right">
                                             <a
-                                                href="warga-detail-pengaduan.html"
+                                                href="{{ route('laporan.show', $item) }}"
                                                 class="inline-flex items-center gap-1 text-xs font-bold text-blue-600"
                                             >
                                                 Detail
@@ -292,90 +303,8 @@
                                             </a>
                                         </td>
                                     </tr>
-                                    <tr class="hover:bg-slate-50/60">
-                                        <td class="max-w-xs px-6 py-5">
-                                            <p class="truncate font-semibold text-slate-800">
-                                                Saluran air tersumbat
-                                            </p>
-                                            <p class="mt-1 text-xs text-slate-400"># 00002</p>
-                                        </td>
-                                        <td class="px-4 py-5 text-xs text-slate-500">26 Okt 2026</td>
-                                        <td class="px-4 py-5">
-                                            <span
-                                                class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200"
-                                            >
-                                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
-                                                Sedang Diproses
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-5 text-right">
-                                            <a
-                                                href="warga-detail-pengaduan-proses.html"
-                                                class="inline-flex items-center gap-1 text-xs font-bold text-blue-600"
-                                            >
-                                                Detail
-                                                <svg
-                                                    class="h-4 w-4 shrink-0"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    aria-hidden="true"
-                                                    focusable="false"
-                                                >
-                                                    <path d="M7 7h10v10"></path>
-                                                    <path d="M7 17 17 7"></path>
-                                                </svg>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/60">
-                                        <td class="max-w-xs px-6 py-5">
-                                            <p class="truncate font-semibold text-slate-800">
-                                                Jalan berlubang dekat sekolah
-                                            </p>
-                                            <p class="mt-1 text-xs text-slate-400"># 00003</p>
-                                        </td>
-                                        <td class="px-4 py-5 text-xs text-slate-500">26 Okt 2026</td>
-                                        <td class="px-4 py-5">
-                                            <span
-                                                class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200"
-                                            >
-                                                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
-                                                Selesai
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-5 text-right">
-                                            <a
-                                                href="warga-detail-pengaduan-selesai.html"
-                                                class="inline-flex items-center gap-1 text-xs font-bold text-blue-600"
-                                            >
-                                                Detail
-                                                <svg
-                                                    class="h-4 w-4 shrink-0"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    aria-hidden="true"
-                                                    focusable="false"
-                                                >
-                                                    <path d="M7 7h10v10"></path>
-                                                    <path d="M7 17 17 7"></path>
-                                                </svg>
-                                            </a>
-                                        </td>
-                                    </tr>
+
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -402,4 +331,6 @@
                         Pengaduan dapat diedit atau dihapus selama berstatus menunggu.
                     </div>
                 </div>
-@endsection
+
+
+                @endsection
